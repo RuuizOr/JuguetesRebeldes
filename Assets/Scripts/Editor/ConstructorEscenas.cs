@@ -883,9 +883,10 @@ public static partial class ConstructorJuego
         }
         TrenCircular tc = tren.AddComponent<TrenCircular>();
         tc.vagones = lv.ToArray();
-        tc.radio = 6f;
-        tc.separacionGrados = 18f;
-        tc.velocidad = 18f;
+        // El riel va por fuera del personaje para no atravesarlo
+        tc.radio = 7.4f;
+        tc.separacionGrados = 14.5f;
+        tc.velocidad = 15f;
 
         // Juguetes y duende en escena
         for (int i = 0; i < Tipos.Length; i++)
@@ -896,7 +897,7 @@ public static partial class ConstructorJuego
             s.velocidadForzada = 1.5f;
         }
         GameObject duende = Grupo("Personaje", deco);
-        duende.transform.position = new Vector3(0f, 0f, -6f);
+        duende.transform.position = new Vector3(0f, 0f, -4.9f);
         duende.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         GameObject[] personajesDiorama = InstanciarTodosLosPersonajes(duende.transform, out _);
 
