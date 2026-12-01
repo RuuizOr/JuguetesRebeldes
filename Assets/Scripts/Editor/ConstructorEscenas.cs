@@ -604,7 +604,7 @@ public static partial class ConstructorJuego
         nm.botonVolverOpciones = volver;
 
         // ---- Completado ----
-        string subNivel = "Nivel " + nm.numeroNivel + "  •  " + nm.nombreNivel;
+        string subNivel = "Nivel " + nm.numeroNivel + "  -  " + nm.nombreNivel;
         nm.resultadoCompletado = CrearPanelResultado(t, "PanelCompletado", TipoResultado.Completado, "¡NIVEL COMPLETADO!", subNivel,
             out GameObject completado, out nm.botonSiguiente, out nm.botonMenuCompletado,
             "Siguiente nivel", "play", ColorBoton, "Menú", "casa", ColorBotonAzul);

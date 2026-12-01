@@ -5027,7 +5027,7 @@ Transform:
   - {fileID: 8598242054038080615}
   - {fileID: 5076486222419598023}
   - {fileID: 5486192478239472687}
-  - {fileID: 6020914184489060588}
+  - {fileID: 6054013215026294529}
   - {fileID: 8600554517286506035}
   - {fileID: 8243541042379153776}
   - {fileID: 1148105785711667166}
@@ -5095,12 +5095,12 @@ MonoBehaviour:
   - {fileID: 8942116116922341085}
   - {fileID: 5564371054682194045}
   - {fileID: 5145659792187090581}
-  - {fileID: 6020914184489060587}
+  - {fileID: 6867985433420756411}
   animadores:
   - {fileID: 2428349784084321821}
   - {fileID: 1194405555125469373}
   - {fileID: 1928369850248324693}
-  - {fileID: 6020914184489060589}
+  - {fileID: 208291641920091515}
   efectoBoost: {fileID: 1531919693625989359}
   costal: {fileID: 1148105785711667166}
 --- !u!114 &2733755704118855213
@@ -5535,19 +5535,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8ae7375d969661489bba4009e23854b, type: 3}
---- !u!1 &6020914184489060587 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d8ae7375d969661489bba4009e23854b, type: 3}
+--- !u!95 &208291641920091515 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: d8ae7375d969661489bba4009e23854b, type: 3}
   m_PrefabInstance: {fileID: 6020914184489060586}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &6020914184489060588 stripped
+--- !u!4 &6054013215026294529 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d8ae7375d969661489bba4009e23854b, type: 3}
   m_PrefabInstance: {fileID: 6020914184489060586}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &6020914184489060589 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: d8ae7375d969661489bba4009e23854b, type: 3}
+--- !u!1 &6867985433420756411 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d8ae7375d969661489bba4009e23854b, type: 3}
   m_PrefabInstance: {fileID: 6020914184489060586}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8131722925553134476

@@ -50,7 +50,7 @@ public static partial class ConstructorJuego
         Color acento = derrota ? new Color(1f, 0.38f, 0.38f) : Dorado;
         Color colorCinta = derrota ? new Color(0.62f, 0.14f, 0.18f) : victoria ? new Color(0.13f, 0.52f, 0.3f) : new Color(0.82f, 0.2f, 0.22f);
         float W = derrota ? 920f : 1040f;
-        float H = derrota ? 900f : 940f;
+        float H = derrota ? 960f : 1060f;
 
         // Fondo oscuro + viñeta
         Image fondo = Imagen(nombre, t, null, derrota ? new Color(0.12f, 0f, 0.02f, 0.55f) : new Color(0f, 0.02f, 0.06f, 0.55f));
@@ -133,25 +133,25 @@ public static partial class ConstructorJuego
             // Estrellas
             CanvasGroup se = Seccion("Estrellas", caja);
             secciones.Add(se);
-            ImagenC("Brillo", se.transform, SpriteUI("brillo"), new Color(1f, 0.85f, 0.3f, 0.25f), 0f, 300f, 560f, 200f);
+            ImagenC("Brillo", se.transform, SpriteUI("brillo"), new Color(1f, 0.85f, 0.3f, 0.25f), 0f, 325f, 560f, 200f);
             pr.estrellas = new Image[3];
             for (int i = 0; i < 3; i++)
             {
                 float lado = i == 1 ? 150f : 118f;
-                Image e = ImagenC("Estrella" + (i + 1), se.transform, SpriteUI("estrella_vacia"), Color.white, (i - 1) * 175f, i == 1 ? 292f : 312f, lado, lado);
+                Image e = ImagenC("Estrella" + (i + 1), se.transform, SpriteUI("estrella_vacia"), Color.white, (i - 1) * 180f, i == 1 ? 318f : 340f, lado, lado);
                 e.rectTransform.localRotation = Quaternion.Euler(0f, 0f, (1 - i) * 10f);
                 pr.estrellas[i] = e;
             }
             pr.estrellaLlena = SpriteUI("estrella");
             pr.estrellaVacia = SpriteUI("estrella_vacia");
-            yStats = 448f;
+            yStats = 480f;
         }
         else
         {
             CanvasGroup sm = Seccion("Motivo", caja);
             secciones.Add(sm);
             pr.textoMotivo = TextoC("TextoMotivo", sm.transform, "", 40, Color.white, TextAnchor.MiddleCenter, 0f, 290f, W - 100f, 110f);
-            yStats = 425f;
+            yStats = 420f;
         }
 
         // Tarjetitas de estadísticas
@@ -159,16 +159,15 @@ public static partial class ConstructorJuego
         secciones.Add(ss);
         string[] etiquetas = { "Atrapados", "Escapados", "Tiempo" };
         string[] iconos = { "regalo", "puerta", "reloj" };
-        float anchoT = derrota ? 270f : 300f;
-        float sep = derrota ? 290f : 320f;
+        float sep = derrota ? 270f : 300f;
         pr.valoresStats = new Text[3];
         for (int i = 0; i < 3; i++)
         {
             float x = (i - 1) * sep;
-            ImagenC("Tile" + i, ss.transform, SpriteRedondeado, new Color(1f, 1f, 1f, 0.07f), x, yStats, anchoT, 124f, true);
-            ImagenC("Icono" + i, ss.transform, SpriteUI(iconos[i]), Color.white, x - anchoT / 2f + 58f, yStats, 66f, 66f);
-            pr.valoresStats[i] = TextoC("Valor" + i, ss.transform, "0", 46, Color.white, TextAnchor.MiddleLeft, x + 45f, yStats - 16f, anchoT - 120f, 56f);
-            TextoC("Etiqueta" + i, ss.transform, etiquetas[i], 22, TextoSuave, TextAnchor.MiddleLeft, x + 45f, yStats + 30f, anchoT - 120f, 30f, false);
+            ImagenC("Icono" + i, ss.transform, SpriteUI(iconos[i]), Color.white, x, yStats - 50f, 54f, 54f);
+            pr.valoresStats[i] = TextoC("Valor" + i, ss.transform, "0", 48, Color.white, TextAnchor.MiddleCenter, x, yStats + 8f, sep - 40f, 58f);
+            TextoC("Etiqueta" + i, ss.transform, etiquetas[i], 22, TextoSuave, TextAnchor.MiddleCenter, x, yStats + 50f, sep - 40f, 30f, false);
+            if (i < 2) ImagenC("Separador" + i, ss.transform, null, new Color(1f, 1f, 1f, 0.12f), x + sep / 2f, yStats, 2f, 120f);
         }
 
         if (!derrota)
@@ -176,28 +175,27 @@ public static partial class ConstructorJuego
             // Bonos
             CanvasGroup sb = Seccion("Bonos", caja);
             secciones.Add(sb);
-            ImagenC("FondoBonos", sb.transform, SpriteRedondeado, new Color(1f, 1f, 1f, 0.05f), 0f, 600f, 900f, 186f, true);
             string[] nombres = { "Tiempo restante", "Vidas restantes", "Sin escapes" };
             string[] ic = { "reloj", "corazon", "estrella" };
             pr.valoresBonus = new Text[3];
             for (int i = 0; i < 3; i++)
             {
-                float y = 545f + i * 56f;
-                ImagenC("IconoBono" + i, sb.transform, SpriteUI(ic[i]), Color.white, -395f, y, 38f, 38f);
-                TextoC("Bono" + i, sb.transform, nombres[i], 30, new Color(0.88f, 0.92f, 1f), TextAnchor.MiddleLeft, -125f, y, 460f, 50f, false);
-                pr.valoresBonus[i] = TextoC("ValorBono" + i, sb.transform, "", 34, new Color(0.5f, 1f, 0.6f), TextAnchor.MiddleRight, 280f, y, 300f, 50f);
-                if (i < 2) ImagenC("Linea" + i, sb.transform, null, new Color(1f, 1f, 1f, 0.08f), 0f, y + 28f, 840f, 2f);
+                float y = 615f + i * 57f;
+                ImagenC("IconoBono" + i, sb.transform, SpriteUI(ic[i]), Color.white, -365f, y, 36f, 36f);
+                TextoC("Bono" + i, sb.transform, nombres[i], 30, new Color(0.88f, 0.92f, 1f), TextAnchor.MiddleLeft, -75f, y, 460f, 50f, false);
+                pr.valoresBonus[i] = TextoC("ValorBono" + i, sb.transform, "", 34, new Color(0.5f, 1f, 0.6f), TextAnchor.MiddleRight, 230f, y, 300f, 50f);
+                if (i < 2) ImagenC("Linea" + i, sb.transform, null, new Color(1f, 1f, 1f, 0.08f), 0f, y + 28.5f, 760f, 2f);
             }
         }
 
         // Total
         CanvasGroup st = Seccion("Total", caja);
         secciones.Add(st);
-        float yT = derrota ? 530f : 700f;
+        float yT = derrota ? 545f : 800f;
         TextoC("Etiqueta", st.transform, derrota ? "PUNTOS" : "PUNTUACIÓN TOTAL", 24, TextoSuave, TextAnchor.MiddleCenter, 0f, yT, 500f, 34f);
-        pr.textoTotal = TextoC("Valor", st.transform, "0", derrota ? 62 : 78, Dorado, TextAnchor.MiddleCenter, 0f, yT + 50f, 600f, 90f);
+        pr.textoTotal = TextoC("Valor", st.transform, "0", derrota ? 62 : 78, Dorado, TextAnchor.MiddleCenter, 0f, yT + 48f, 600f, 90f);
         pr.textoTotal.GetComponent<Outline>().effectDistance = new Vector2(3f, -3f);
-        pr.textoMejor = TextoC("Mejor", st.transform, "", 22, new Color(0.6f, 0.66f, 0.8f), TextAnchor.MiddleCenter, 0f, yT + 100f, 500f, 30f, false);
+        pr.textoMejor = TextoC("Mejor", st.transform, "", 22, new Color(0.6f, 0.66f, 0.8f), TextAnchor.MiddleCenter, 0f, yT + 98f, 500f, 30f, false);
         if (!derrota)
         {
             Image sello = ImagenC("Sello", st.transform, SpriteRedondeado, new Color(0.2f, 0.7f, 0.35f), 330f, yT + 40f, 250f, 92f, true);
@@ -219,10 +217,10 @@ public static partial class ConstructorJuego
         {
             CanvasGroup sc = Seccion("Consejo", caja);
             secciones.Add(sc);
-            ImagenC("FondoConsejo", sc.transform, SpriteRedondeado, new Color(0.35f, 0.6f, 1f, 0.13f), 0f, 700f, 820f, 100f, true);
-            ImagenC("Icono", sc.transform, SpriteUI("copo"), new Color(0.75f, 0.9f, 1f), -360f, 700f, 52f, 52f);
-            TextoC("Titulo", sc.transform, "CONSEJO", 20, new Color(0.6f, 0.82f, 1f), TextAnchor.MiddleLeft, 40f, 672f, 680f, 26f);
-            pr.textoConsejo = TextoC("Texto", sc.transform, "", 26, Color.white, TextAnchor.UpperLeft, 40f, 712f, 680f, 60f, false);
+            ImagenC("Linea", sc.transform, null, new Color(1f, 1f, 1f, 0.1f), 0f, 690f, 760f, 2f);
+            ImagenC("Icono", sc.transform, SpriteUI("copo"), new Color(0.75f, 0.9f, 1f), -340f, 755f, 50f, 50f);
+            TextoC("Titulo", sc.transform, "CONSEJO", 20, new Color(0.6f, 0.82f, 1f), TextAnchor.MiddleLeft, 40f, 728f, 680f, 26f);
+            pr.textoConsejo = TextoC("Texto", sc.transform, "", 26, Color.white, TextAnchor.UpperLeft, 40f, 768f, 680f, 60f, false);
         }
 
         // Botones
