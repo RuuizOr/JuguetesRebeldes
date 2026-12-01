@@ -356,16 +356,16 @@ public static partial class ConstructorJuego
             for (float x = -21f; x <= 21.1f; x += 3f)
             {
                 if (Mathf.Abs(x) >= 3f)
-                    Poner(pinos[r.Next(3)], new Vector3(x, 0f, 18.8f), r.Next(0, 360), 1.4f + (float)r.NextDouble() * 0.5f, bosque, true);
+                    Poner(pinos[r.Next(3)], new Vector3(x, 0f, 20.6f), r.Next(0, 360), 1.4f + (float)r.NextDouble() * 0.5f, bosque);
                 // Borde sur bajo para no tapar la cámara
                 Poner("snow-pile", new Vector3(x, 0f, -18.6f), r.Next(0, 360), 2.2f, bosque);
                 if (Mathf.Abs(x) < 20f && (int)(x + 21f) % 6 == 0)
                     Poner("lantern", new Vector3(x + 1.5f, 0f, -18.4f), 0f, 0.8f, bosque);
             }
             for (float z = -12.8f; z <= 15.9f; z += 3f)
-                foreach (float x in new[] { -21.3f, 21.3f })
+                foreach (float x in new[] { -23.4f, 23.4f })
                     if (!(x < 0f && Mathf.Abs(z) < 3f))
-                        Poner(pinos[r.Next(3)], new Vector3(x, 0f, z), r.Next(0, 360), 1.4f + (float)r.NextDouble() * 0.5f, bosque, true);
+                        Poner(pinos[r.Next(3)], new Vector3(x, 0f, z), r.Next(0, 360), 1.4f + (float)r.NextDouble() * 0.5f, bosque);
             for (int i = 0; i < 18; i++)
             {
                 Vector3 p = new Vector3((float)(r.NextDouble() - 0.5) * 60f, 0f, 22f + (float)r.NextDouble() * 10f);
@@ -437,7 +437,7 @@ public static partial class ConstructorJuego
             {
                 new Vector3(-15f, 0f, 5f), new Vector3(15f, 0f, -3f), new Vector3(-7f, 0f, 0f), new Vector3(7f, 0f, 2f),
                 new Vector3(-3f, 0f, 9f), new Vector3(4f, 0f, 10f), new Vector3(-12f, 0f, -12f), new Vector3(12f, 0f, -13f),
-                new Vector3(-17f, 0f, 13f), new Vector3(17f, 0f, 10f)
+                new Vector3(-15.5f, 0f, 13f), new Vector3(15f, 0f, 10.5f)
             }, new[] { "nieve", "reno", "robot", "jengibre", "soldado", "galleta", "tren", "reno", "nieve", "robot" }, new Vector2(30f, 60f), actores);
 
             PonerCascanueces(new[] { new Vector3(12f, 0f, 12f), new Vector3(17f, 0f, -5f), new Vector3(6f, 0f, -2f) }, jugador.transform, "CascanuecesEste", actores);
