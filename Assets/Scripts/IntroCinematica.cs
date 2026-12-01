@@ -19,14 +19,23 @@ public class IntroCinematica : MonoBehaviour
     public Camera camara;
     public Toma[] tomas;
 
+    [System.Serializable]
+    public class Ruta
+    {
+        public Vector3[] puntos;
+    }
+
     [Header("Escena")]
     public Saltarin[] juguetes;
+    [Tooltip("Puntos por los que pasa cada juguete para rodear el árbol antes de llegar a la puerta")]
+    public Ruta[] rutas;
+    public float velocidadJuguetes = 2.2f;
     public Transform destinoJuguetes;
     public Transform cascanueces;
     public Light luzCascanueces;
     public Light[] lucesTaller;
     public ParticleSystem magia;
-    public Animator duende;
+    public Animator[] duendes;
 
     [Header("UI")]
     public Text subtitulo;
@@ -38,6 +47,7 @@ public class IntroCinematica : MonoBehaviour
     private bool saliendo;
     private bool juguetesVivos;
     private float[] intensidadesBase;
+    private int[] puntoActual;
 
     void Start()
     {
@@ -50,6 +60,7 @@ public class IntroCinematica : MonoBehaviour
 
         foreach (Saltarin s in juguetes)
             if (s != null) s.velocidadForzada = 0f;
+        puntoActual = new int[juguetes.Length];
 
         if (luzCascanueces != null) luzCascanueces.intensity = 0f;
         grupoTitulo.alpha = 0f;
@@ -67,20 +78,26 @@ public class IntroCinematica : MonoBehaviour
         if (Entrada.Saltear())
             Salir();
 
-        if (juguetesVivos && destinoJuguetes != null)
+        if (juguetesVivos)
         {
-            foreach (Saltarin s in juguetes)
+            for (int i = 0; i < juguetes.Length; i++)
             {
+                Saltarin s = juguetes[i];
                 if (s == null) continue;
-                Vector3 objetivo = destinoJuguetes.position;
+                Vector3[] puntos = rutas != null && i < rutas.Length && rutas[i] != null ? rutas[i].puntos : null;
+                int n = puntos != null ? puntos.Length : 0;
+                // Sigue sus puntos de ruta y al final va a la puerta
+                Vector3 objetivo = puntoActual[i] < n ? puntos[puntoActual[i]]
+                    : destinoJuguetes != null ? destinoJuguetes.position : s.transform.position;
                 objetivo.y = s.transform.position.y;
                 Vector3 dir = objetivo - s.transform.position;
-                if (dir.magnitude > 0.5f)
+                if (dir.magnitude > 0.35f)
                 {
-                    s.transform.position += dir.normalized * 1.6f * Time.deltaTime;
-                    s.transform.rotation = Quaternion.Slerp(s.transform.rotation, Quaternion.LookRotation(dir.normalized), Time.deltaTime * 4f);
+                    s.transform.position += dir.normalized * velocidadJuguetes * Time.deltaTime;
+                    s.transform.rotation = Quaternion.Slerp(s.transform.rotation, Quaternion.LookRotation(dir.normalized), Time.deltaTime * 6f);
                     s.velocidadForzada = 2f;
                 }
+                else if (puntoActual[i] < n) puntoActual[i]++;
                 else s.velocidadForzada = 0f;
             }
         }
@@ -133,7 +150,9 @@ public class IntroCinematica : MonoBehaviour
                 break;
 
             case 5: // El duende
-                if (duende != null) duende.SetTrigger("Celebrar");
+                if (duendes != null)
+                    foreach (Animator a in duendes)
+                        if (a != null) a.SetTrigger("Celebrar");
                 AudioManager.SFX("go");
                 break;
         }

@@ -697,6 +697,24 @@ public static partial class ConstructorJuego
         GameObject destino = Grupo("DestinoJuguetes");
         destino.transform.position = puerta + Vector3.back * 1.2f;
 
+        // Rutas para rodear el árbol (y su anillo de regalos) por la izquierda o por la derecha
+        List<IntroCinematica.Ruta> rutas = new List<IntroCinematica.Ruta>();
+        for (int i = 0; i < lista.Count; i++)
+        {
+            float x0 = lista[i].transform.position.x;
+            float lado = x0 < 0f || (Mathf.Approximately(x0, 0f) && i % 2 == 0) ? -1f : 1f;
+            float carril = 4.1f + (i % 2) * 0.6f;
+            rutas.Add(new IntroCinematica.Ruta
+            {
+                puntos = new[]
+                {
+                    new Vector3(lado * carril, 0.2f, 1.6f),
+                    new Vector3(lado * carril, 0.2f, 6.4f),
+                    new Vector3(lado * 1.7f, 0.2f, 8.1f)
+                }
+            });
+        }
+
         // Cascanueces gigante
         GameObject cn = Grupo("CascanuecesGigante");
         cn.transform.position = new Vector3(6.5f, 0.2f, 5f);
@@ -705,12 +723,18 @@ public static partial class ConstructorJuego
         Light ojos = Luz("LuzOjos", Vector3.zero, new Color(1f, 0.15f, 0.1f), 0f, 6f, cn.transform);
         ojos.transform.localPosition = new Vector3(0f, 2.7f, 0.8f);
 
-        // Duende
-        GameObject duende = Grupo("Duende");
-        duende.transform.position = new Vector3(0f, 0.2f, -6f);
-        duende.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        GameObject md = InstanciarPersonaje("character-soldier", 1.85f, 0.7549f, duende.transform, ctrlDuende);
-        Luz("LuzDuende", new Vector3(0f, 3f, -7.5f), new Color(0.8f, 0.9f, 1f), 2f, 6f, deco);
+        // Los cuatro duendes
+        GameObject duende = Grupo("Duendes");
+        List<Animator> animDuendes = new List<Animator>();
+        for (int i = 0; i < ModelosPersonaje.Length; i++)
+        {
+            GameObject g = Grupo("Duende_" + Personajes.Lista[i].nombre, duende.transform);
+            g.transform.position = new Vector3(-2.2f + i * 1.466f, 0.2f, -5.4f + Mathf.Abs(i - 1.5f) * 0.3f);
+            g.transform.rotation = Quaternion.Euler(0f, 180f + (i - 1.5f) * -8f, 0f);
+            GameObject m = InstanciarPersonaje(ModelosPersonaje[i], 1.85f, AlturasPersonaje[i], g.transform, ctrlPersonajes[i]);
+            animDuendes.Add(m.GetComponent<Animator>());
+        }
+        Luz("LuzDuende", new Vector3(0f, 3.2f, -8f), new Color(0.8f, 0.9f, 1f), 2.4f, 8f, deco);
 
         // Magia
         GameObject mg = new GameObject("Magia");
@@ -766,12 +790,13 @@ public static partial class ConstructorJuego
         IntroCinematica ic = new GameObject("IntroCinematica").AddComponent<IntroCinematica>();
         ic.camara = cam;
         ic.juguetes = lista.ToArray();
+        ic.rutas = rutas.ToArray();
         ic.destinoJuguetes = destino.transform;
         ic.cascanueces = cn.transform;
         ic.luzCascanueces = ojos;
         ic.lucesTaller = luces.ToArray();
         ic.magia = ps;
-        ic.duende = md.GetComponent<Animator>();
+        ic.duendes = animDuendes.ToArray();
         ic.subtitulo = sub;
         ic.grupoSubtitulo = gSub;
         ic.grupoTitulo = gTit;
@@ -789,8 +814,8 @@ public static partial class ConstructorJuego
                 "¡Los juguetes cobraron vida y decidieron escapar!"),
             Toma(new Vector3(5f, 1.4f, -2.5f), new Vector3(5.8f, 1.8f, -0.8f), new Vector3(6.5f, 2.2f, 5f), new Vector3(6.5f, 2.6f, 5f), 5f,
                 "Y el Cascanueces gigante se convirtió en el líder de los rebeldes."),
-            Toma(new Vector3(0f, 1.5f, -9.8f), new Vector3(0f, 1.3f, -8.5f), new Vector3(0f, 1.1f, -6f), new Vector3(0f, 1.1f, -6f), 5.5f,
-                "Solo un duende puede devolverlos a su lugar antes del amanecer: ¡Pino!"),
+            Toma(new Vector3(0f, 1.8f, -9.7f), new Vector3(0f, 1.5f, -9.1f), new Vector3(0f, 1.1f, -5.2f), new Vector3(0f, 1.1f, -5.2f), 6f,
+                "Solo los duendes del taller pueden devolverlos antes del amanecer: ¡Pino, Nieve, Chispa y Tito!"),
         };
         cam.transform.position = ic.tomas[0].camaraDesde;
         cam.transform.LookAt(ic.tomas[0].mirarDesde);
